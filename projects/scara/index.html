@@ -46,7 +46,7 @@
   <header class="case-head">
     <h1>SCARA conveyor pick-and-place</h1>
     <div class="meta"><span class="status st-twin">Hardware + digital twin</span><span class="dates">Jun – Aug 2026</span><span class="dates">· Solo project</span></div>
-    <p class="lede">I started from an open SCARA design and built everything else around it: the URDF from CAD, MoveIt 2 planning, a ros2_control hardware interface, a depth-camera pipeline in OpenCV, a conveyor, and a digital twin that runs next to the real arm. The final demo picks only the colour you ask for.</p>
+    <p class="lede">I started from an open SCARA design and built everything else around it: the URDF from CAD, MoveIt 2 planning, a ros2_control hardware interface, a camera pipeline in OpenCV, a conveyor, and a digital twin that runs next to the real arm. The final demo picks only the colour you ask for.</p>
   </header>
   <div class="case-grid">
     <article class="case">
@@ -54,7 +54,7 @@
       <h2>What it does</h2>
       <ul>
         <li>A 4-DOF SCARA arm watches a conveyor of randomly coloured boxes.</li>
-        <li>A fixed depth camera with OpenCV finds boxes by colour and depth.</li>
+        <li>A fixed camera with OpenCV finds boxes by colour: an RGB-D camera in simulation, a USB webcam on the real cell.</li>
         <li>The arm picks only the selected colour and places it, ignoring everything else.</li>
         <li>A Gazebo digital twin runs alongside the physical arm.</li>
         <li>A manual control GUI and conveyor control run through ROS 2.</li>
@@ -64,7 +64,7 @@
         <dt>Mechanical</dt><dd>An open SCARA design, adapted and 3D-printed; stepper motors and lead screws.</dd>
         <dt>Firmware</dt><dd>Arduino with a CNC shield driving the steppers.</dd>
         <dt>ROS 2</dt><dd>URDF from the Fusion 360 assembly, MoveIt 2 for planning, a C++ ros2_control hardware interface.</dd>
-        <dt>Perception</dt><dd>Fixed depth camera; OpenCV colour and depth detection.</dd>
+        <dt>Perception</dt><dd>A fixed camera and OpenCV colour detection: in simulation an RGB-D camera gives colour and depth; on the real cell a USB webcam watches the belt.</dd>
         <dt>Simulation</dt><dd>A Gazebo world that mirrors the physical cell.</dd>
         <dt>Simulation only</dt><dd>Hand-gesture control (OpenCV + MediaPipe, Part 7) and voice control (speech-to-text, an LLM for task understanding, text-to-speech, MoveIt; Part 9).</dd>
       </dl>
@@ -92,7 +92,7 @@
 </main>
 <footer class="site">
   <div class="wrap">
-    <span>© 2026 Kumar Utkarsh · Mumbai</span>
+    <span>© 2026 Kumar Utkarsh · Hyderabad</span>
     <span><a href="../../">Home</a> · <a href="mailto:kutkarsh706@gmail.com">kutkarsh706@gmail.com</a></span>
   </div>
 </footer>
