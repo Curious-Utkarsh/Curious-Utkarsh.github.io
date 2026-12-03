@@ -1,6 +1,6 @@
 # curious-utkarsh.github.io
 
-Personal portfolio of Kumar Utkarsh, robotics engineer and founder of MechaMind Labs.
+Personal portfolio of Kumar Utkarsh, robotics engineer. MechaMind Labs, the robotics education startup he ran from Jul 2025 to Nov 2026, now continues as a YouTube channel.
 Live at https://curious-utkarsh.github.io/
 
 Plain static HTML, CSS and a little JavaScript. No build step, no framework, no trackers.
