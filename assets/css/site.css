@@ -376,7 +376,9 @@ table.ws td .chip{margin-right:18px;padding:0}
 .note{font-size:.95rem;color:var(--muted);margin:16px 0 0;max-width:52em}
 @media (max-width:700px){
   table.ws,table.ws tbody,table.ws tr,table.ws td{display:block;width:auto!important}
-  table.ws thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  table.ws thead,table.ws th{display:block}
+  table.ws thead tr{display:flex;flex-wrap:wrap;gap:2px 22px;border-top:0;padding:0 0 12px}
+  table.ws th{padding:0}
   table.ws tr{border-top:1px solid var(--line);padding:14px 0}
   table.ws tbody tr:last-child{border-bottom:1px solid var(--line)}
   table.ws td,table.ws tbody tr:last-child td{border:0;padding:2px 0}
@@ -386,7 +388,7 @@ table.ws td .chip{margin-right:18px;padding:0}
 .modules{list-style:none;margin:0;padding:10px 26px;counter-reset:m;border-radius:var(--r-lg);background:var(--surface);position:sticky;top:calc(var(--nav) + 28px)}
 .modules li{counter-increment:m;display:flex;align-items:baseline;gap:16px;border-top:1px solid var(--line)}
 .modules li:first-child{border-top:0}
-.modules li::before{content:counter(m);font:500 1rem/1 var(--display);color:var(--muted);min-width:1em;font-variant-numeric:tabular-nums}
+.modules li::before{content:counter(m,decimal-leading-zero);font:500 1rem/1 var(--display);color:var(--muted);min-width:1.5em;font-variant-numeric:tabular-nums}
 .modules a{flex:1;padding:14px 0;color:var(--ink);text-decoration:none;line-height:1.4}
 .modules a:hover{color:var(--blue)}
 @media (max-width:860px){.amr{grid-template-columns:1fr;gap:28px}.modules{position:static;padding:6px 20px}}
