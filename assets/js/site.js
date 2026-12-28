@@ -35,7 +35,9 @@
     var nav = document.querySelector('.nav');
     var mb = document.querySelector('[data-menu]');
     if (mb && nav) {
-      var menu = function (open) { nav.classList.toggle('open', open); mb.setAttribute('aria-expanded', open ? 'true' : 'false'); document.body.style.overflow = open ? 'hidden' : ''; };
+      var menu = function (open) { nav.classList.toggle('open', open); mb.setAttribute('aria-expanded', open ? 'true' : 'false'); document.body.style.overflow = open ? 'hidden' : '';
+        all('main, footer.site').forEach(function (m) { m.inert = open; });      /* keep Tab inside the open menu */
+        if (open) nav.querySelector('ul a').focus({ preventScroll: true }); };
       mb.addEventListener('click', function () { menu(!nav.classList.contains('open')); });
       all('ul a, .brand', nav).forEach(function (a) { a.addEventListener('click', function () { menu(false); }); });
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav.classList.contains('open')) { menu(false); mb.focus(); } });
@@ -97,6 +99,19 @@
     /* on phones the quote cards are a sideways row with nothing focusable inside, so let the keyboard reach it */
     function rows() { all('.quotes').forEach(function (q) { if (q.scrollWidth > q.clientWidth + 4) q.tabIndex = 0; else q.removeAttribute('tabindex'); }); }
     rows(); window.addEventListener('resize', rows);
+
+    /* a thin bar under each sideways row shows how long it is and where you are in it (phones only, by CSS) */
+    all('.out-grid, .showcase, .quotes, .vt-grid, .li-grid, .yt-quotes, .notes').forEach(function (row) {
+      var bar = document.createElement('div'), thumb = document.createElement('i'), wait = false;
+      bar.className = 'rowbar'; bar.setAttribute('aria-hidden', 'true'); bar.appendChild(thumb); row.after(bar);
+      function set() {
+        wait = false; if (!row.clientWidth) return;
+        thumb.style.setProperty('--w', Math.min(100, row.clientWidth / row.scrollWidth * 100) + '%');
+        thumb.style.setProperty('--t', row.scrollLeft / row.clientWidth * 100 + '%');
+      }
+      row.addEventListener('scroll', function () { if (!wait) { wait = true; requestAnimationFrame(set); } }, { passive: true });
+      if ('ResizeObserver' in window) new ResizeObserver(set).observe(row); else set();
+    });
 
     /* Builder Showcase: muted previews loop while a card is on screen */
     var cards = all('.sc-media');

@@ -21,6 +21,7 @@
   /* turn about the vertical axis so that local +x points along (cos a, sin a) in the x-z plane */
   function RY(a) { var c = Math.cos(a), s = Math.sin(a); return new Float32Array([c, 0, s, 0, 0, 1, 0, 0, -s, 0, c, 0, 0, 0, 0, 1]); }
   function RX(a) { var c = Math.cos(a), s = Math.sin(a); return new Float32Array([1, 0, 0, 0, 0, c, s, 0, 0, -s, c, 0, 0, 0, 0, 1]); }
+  function RZ(a) { var c = Math.cos(a), s = Math.sin(a); return new Float32Array([c, s, 0, 0, -s, c, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]); }
   function persp(f, asp, n, r) { var t = 1 / Math.tan(f / 2); return new Float32Array([t / asp, 0, 0, 0, 0, t, 0, 0, 0, 0, (r + n) / (n - r), -1, 0, 0, 2 * r * n / (n - r), 0]); }
   function ortho(w, h, n, r) { return new Float32Array([1 / w, 0, 0, 0, 0, 1 / h, 0, 0, 0, 0, -2 / (r - n), 0, 0, 0, -(r + n) / (r - n), 1]); }
   function norm(v) { var l = Math.hypot(v[0], v[1], v[2]); return [v[0] / l, v[1] / l, v[2] / l]; }
@@ -95,20 +96,21 @@
     gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, depthTex, 0);
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     M = {
-      table: extrude(rrect(52, 36, 5), 1.6, .3), foot: extrude(stadium(8, 4.6), 4, .3), disc: extrude(circle(4.4, 40), 3, .3),
+      table: extrude(rrect(TW, TD, 5), 1.6, .3), foot: extrude(stadium(8, 4.6), 4, .3), disc: extrude(circle(4.4, 40), 3, .3),
       cap: extrude(circle(4.6, 40), 3.6, .3), rod: extrude(circle(.42, 14), 31, .05), screw: extrude(circle(.5, 10), 31, .05), motor: extrude(rrect(4.4, 4.4, .5), 4, .25),
       arm1: extrude(stadium(L1, 3.7), 4.2, .35), arm2: extrude(stadium(L2, 3.7), 4.6, .35), boss: extrude(circle(3.3, 36), 1.4, .2),
-      wrist: extrude(circle(3.5, 36), 1.3, .2), palm: extrude(rrect(3.4, 3.2, .3), 5.2, .2), finger: extrude(rrect(.9, 2.6, .25), 7.2, .2), tip: extrude(rrect(1.1, 2.4, .2), 2.4, .15), servo: extrude(rrect(3.2, 2, .2), 2, .15),
+      wrist: extrude(circle(3.5, 36), 1.3, .2), palm: extrude(rrect(3.4, 3.2, .3), 5.2, .2), finger: extrude(rrect(.9, 3, .25), 8.2, .2), tip: extrude(rrect(1.1, 2.6, .2), 2.6, .15), slide: extrude(rrect(11, 1.7, .3), 1.3, .15), block2: extrude(rrect(1.9, 3.4, .3), 2, .2), servo: extrude(rrect(3.2, 2, .2), 2, .15),
       rail: extrude(rrect(BL, 1, .3), 4.6, .2), belt: extrude(rrect(BL - .6, 5.6, .3), .5, .1), leg: extrude(rrect(2, 6.4, .3), 1.1, .1), roller: extrude(circle(1.5, 24), 7.4, .15), bolt: extrude(circle(.32, 10), .25, .05),
-      block: extrude(rrect(B, B, .25), B, .2), tray: extrude(rrect(12, 9, 1), .7, .2), post: extrude(rrect(1.1, 1.1, .2), 15, .1), cam: extrude(rrect(3.6, 2, .4), 2, .2), lens: extrude(circle(.7, 20), .4, .1), mark: extrude(rrect(B + 1.6, .22, .05), .16, .02)
+      block: extrude(rrect(B, B, .25), B, .2), tray: extrude(rrect(12.4, 12.8, 1), .5, .15), rim: extrude(rrect(13.4, 13.8, 1.4), .35, .1), post: extrude(rrect(1.1, 1.1, .2), 15, .1), cam: extrude(rrect(3.6, 2, .4), 2, .2), lens: extrude(circle(.7, 20), .4, .1), mark: extrude(rrect(B + 1.6, .22, .05), .16, .02)
     };
     return true;
   }
 
   /* ---------- the cell ---------- */
   var L1 = 14, L2 = 12.5, B = 3.4, BL = 42, TOP = 6.7;           /* link lengths, block size, belt length and height */
+  var TW = 48, TD = 36;
   var BASE = [7, -7], PICK = [-1, 9.5], TRAY = [-14.5, -5];      /* x, z on the table */
-  var HI = 30.5, TOOL = 17.4;                                     /* travel height of the carriage, carriage to fingertips */
+  var HI = 30.5, TOOL = 17.4, OPEN = .35;                                     /* travel height of the carriage, carriage to fingertips */
   var COL = { blue: [.1, .46, .93], red: [.86, .17, .12], green: [.16, .55, .24], yellow: [.96, .77, .1] };
   var NAMES = Object.keys(COL), want = 'green';
   var BLUE = COL.blue, WHITE = [.93, .94, .95], STEEL = [.68, .7, .73], BLACK = [.09, .1, .12], RED = COL.red;
@@ -119,9 +121,9 @@
     var b = Math.acos(Math.max(-1, Math.min(1, (r * r - L1 * L1 - L2 * L2) / (2 * L1 * L2))));
     var a = Math.atan2(dz, dx) - Math.atan2(L2 * Math.sin(b), L1 + L2 * Math.cos(b));
     if (a < -Math.PI / 2) a += Math.PI * 2;                        /* keep the base clear of the wrap-around */
-    return [a, b, Math.atan2(-Math.sin(a + b), Math.cos(a + b))];  /* the wrist cancels both joints, so the gripper stays square */
+    return [a, b, -(a + b)];                                       /* the wrist cancels both joints; left unwrapped, so it never takes the long way round */
   }
-  function slot(i) { return [TRAY[0] + (i % 3 - 1) * 3.8, TRAY[1] + (Math.floor(i / 3) - .5) * 4]; }
+  function slot(i) { return [TRAY[0] + (i % 2 - .5) * 5.9, TRAY[1] + (Math.floor(i / 2) - 1) * 3.9]; }
 
   var q = { a: 0, b: 0, w: 0, y: HI, g: 1 }, blocks = [], tray = [], held = null, beltX = 0, run = 1, queue = [], move = null, since = 0, target = null;
   var home = ik(PICK[0], PICK[1]); q.a = home[0]; q.b = home[1]; q.w = home[2];
@@ -134,6 +136,12 @@
   ['yellow', 'red', want, 'blue', 'red'].forEach(function (c, i) { blocks.push({ c: c, x: PICK[0] + 11 - i * 7.6, s: 1 }); });
   tray.push({ c: want, s: 1, i: 0 }, { c: want, s: 1, i: 1 });
 
+  /* until a visitor chooses, the swatches change by themselves every second pick, which shows what they do */
+  var chosen = false, picks = 0, changed = null;
+  function picked() {
+    if (chosen || ++picks % 2) return;
+    want = NAMES[(NAMES.indexOf(want) + 1) % NAMES.length]; since = 2; if (changed) changed();
+  }
   function go(to, dur, done) { queue.push({ to: to, dur: dur, done: done }); }
   function plan(bl) {
     var sl = tray.length; if (sl >= 6) { tray.forEach(function (t) { t.out = true; }); sl = 0; }
@@ -145,9 +153,9 @@
     go({ y: HI }, .65, function () { target = null; });
     go({ a: t[0], b: t[1], w: t[2] }, 1.15);
     go({ y: put }, .7);
-    go({ g: 1 }, .25, function () { tray.push({ c: held.c, s: 1, i: sl }); held = null; });
+    go({ g: OPEN }, .22, function () { tray.push({ c: held.c, s: 1, i: sl }); held = null; });  /* open just enough to clear the next block */
     go({ y: HI }, .6);
-    go({ a: p[0], b: p[1], w: p[2] }, 1.05);
+    go({ a: p[0], b: p[1], w: p[2], g: 1 }, 1.05, picked);
   }
   function step(dt) {
     if (!move && queue.length) { var n = queue.shift(); move = { to: n.to, dur: n.dur, done: n.done, t: 0, from: { a: q.a, b: q.b, w: q.w, y: q.y, g: q.g } }; }
@@ -188,15 +196,17 @@
     for (i = 0; i < 6; i++) add(M.bolt, mul(T(-17.5 + i * 7, y0 + 3.4, cz + 3.75), RX(Math.PI / 2)), STEEL, 1);
     for (i = 0; i < 7; i++) { var lx = ((beltX + i * 6) % 42 + 42) % 42 - 21; if (Math.abs(lx) < 20) add(M.mark, mul(T(lx, TOP - .1, cz), RY(Math.PI / 2)), [.2, .22, .25], 0); }
     blocks.forEach(function (b) { if (b.s > .01) add(M.block, mul(T(b.x, TOP, cz), S(b.s)), COL[b.c], .35); });
-    if (target && blocks.indexOf(target) > -1) {
-      var h = (B + 1.6) / 2;
-      [[0, h, 0], [0, -h, 0], [h, 0, 1], [-h, 0, 1]].forEach(function (k) { add(M.mark, mul(T(target.x + k[0], TOP + .02, cz + k[1]), RY(k[2] * Math.PI / 2)), [1, 1, 1], 0, 1); });
-    }
+    /* frame every block of the wanted colour that has not reached the arm yet */
+    var h = (B + 1.6) / 2;
+    blocks.forEach(function (b) {
+      if (b.c !== want || b.x > PICK[0] + .1 || b.s < 1) return;
+      [[0, h, 0], [0, -h, 0], [h, 0, 1], [-h, 0, 1]].forEach(function (k) { add(M.mark, mul(T(b.x + k[0], TOP + .02, cz + k[1]), RY(k[2] * Math.PI / 2)), [1, 1, 1], 0, 1); });
+    });
     /* camera on its post, watching the belt upstream of the pick point */
     add(M.post, T(-13, y0, cz + 6), BLACK, .3); add(M.cam, mul(T(-13, y0 + 14.6, cz + 5), RX(.5)), BLACK, .6);
-    add(M.lens, mul(T(-13, y0 + 14.9, cz + 4), RX(-2.1)), [.25, .35, .5], 1);
+    add(M.lens, mul(T(-13, y0 + 14.9, cz + 4), RX(-2.1)), COL[want], 1, 1);
     /* tray */
-    add(M.tray, T(TRAY[0], y0, TRAY[1]), theme.tray, .2);
+    add(M.rim, T(TRAY[0], y0, TRAY[1]), COL[want], .3); add(M.tray, T(TRAY[0], y0 + .2, TRAY[1]), theme.tray, .2);
     tray.forEach(function (t) { var s = slot(t.i); add(M.block, mul(T(s[0], y0 + .7, s[1]), S(t.s)), COL[t.c], .35); });
     /* arm: base, turning column, carriage, two links, gripper */
     add(M.foot, mul(T(BASE[0], y0, BASE[1]), RY(-.35)), BLUE);
@@ -213,17 +223,39 @@
     add(M.servo, mul(J2, T(L2 * .45, q.y - 7.6, 0)), BLACK, .5);
     add(M.wrist, mul(K, T(0, q.y - 7, 0)), BLUE); add(M.palm, mul(K, T(0, q.y - 12, 0)), BLUE);
     var o = B / 2 + .5 + q.g * 1.5;
-    [-1, 1].forEach(function (s) { add(M.finger, mul(K, T(s * (o + .85), q.y - 16.4, 0)), WHITE, .5); add(M.tip, mul(K, T(s * o, q.y - TOOL, 0)), BLUE, .4); });
+    /* a parallel jaw: both fingers hang from carriages on one rail through the palm */
+    add(M.slide, mul(K, T(0, q.y - 10.9, 0)), STEEL, .8);
+    [-1, 1].forEach(function (s) {
+      var fx = s * (o + .85);
+      add(M.finger, mul(K, T(fx, q.y - 17.1, 0)), WHITE, .5); add(M.block2, mul(K, T(fx, q.y - 11.3, 0)), WHITE, .5); add(M.tip, mul(K, T(s * o, q.y - TOOL, 0)), BLUE, .4);
+      [-.75, .75].forEach(function (z) { add(M.bolt, mul(mul(K, T(fx + s * .4, q.y - 15.2, z)), RZ(-s * Math.PI / 2)), STEEL, 1); });
+      add(M.bolt, mul(mul(K, T(fx, q.y - 10.3, 1.65)), RX(Math.PI / 2)), STEEL, 1);
+    });
     if (held) add(M.block, mul(K, T(0, q.y - TOOL - B * .28, 0)), COL[held.c], .35);
   }
 
   /* ---------- camera and frame ---------- */
-  var yaw = .5, pitch = .4, tYaw = yaw, tPitch = pitch, px = 0, py = 0, cx = 0, cy = 0, W = 0, H = 0, level = 0;
+  var tYaw = .5, tPitch = .4, yaw = reduce ? tYaw : 1.15, pitch = tPitch, intro = !reduce, px = 0, py = 0, cx = 0, cy = 0, W = 0, H = 0, level = 0;
   var LD = norm([-.45, 1, .55]), lightVP;
   function resize() {
     var r = canvas.getBoundingClientRect(), d = Math.min(window.devicePixelRatio || 1, 2) * [1, .7, .5][level];
     W = Math.max(1, Math.round(r.width * d)); H = Math.max(1, Math.round(r.height * d));
     if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
+  }
+  /* nearest camera that keeps the whole cell in frame from any angle, centred between its top and bottom edges */
+  var HULL = [];
+  [-1, 1].forEach(function (i) { [-1, 1].forEach(function (j) { [0, 1.6].forEach(function (h) { HULL.push([i * TW / 2, h, j * (TD / 2 - 5)], [i * (TW / 2 - 5), h, j * TD / 2], [i * (TW / 2 - 1.5), h, j * (TD / 2 - 1.5)]); }); HULL.push([BASE[0] + i * 3, 46.8, BASE[1] + j * 3]); }); });
+  function fit(y, p, tan, asp) {
+    var z = [Math.sin(y) * Math.cos(p), Math.sin(p), Math.cos(y) * Math.cos(p)], x = norm(cross([0, 1, 0], z)), u = cross(z, x), best = null;
+    for (var ty = 10; ty <= 26; ty += .5) {
+      var d = 0;
+      for (var i = 0; i < HULL.length; i++) {
+        var q = [HULL[i][0], HULL[i][1] - ty, HULL[i][2]];
+        d = Math.max(d, dot(q, z) + Math.max(Math.abs(dot(q, x)) / (tan * asp), Math.abs(dot(q, u)) / tan));
+      }
+      if (!best || d < best.d - .01) best = { d: d, t: [0, ty, 0] };
+    }
+    return best;
   }
   function pass(p, light) {
     for (var i = 0; i < list.length; i++) {
@@ -241,8 +273,7 @@
     gl.bindFramebuffer(gl.FRAMEBUFFER, fbo); gl.viewport(0, 0, SH, SH); gl.clear(gl.DEPTH_BUFFER_BIT);
     gl.useProgram(D.p); gl.uniformMatrix4fv(D.u.lp, false, lightVP); pass(D, true);
     gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, W, H); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-    var asp = W / H, fov = .5, need = Math.max(31 / Math.tan(fov / 2), 32.5 / (Math.tan(fov / 2) * asp));
-    var y = yaw + cx * .1, pi = pitch + cy * .06, t = [0, 19.5, 0];
+    var asp = W / H, fov = .5, y = yaw + cx * .1, pi = pitch + cy * .06, f = fit(y, pi, Math.tan(fov / 2) * .97, asp), t = f.t, need = f.d;
     var eye = [t[0] + need * Math.sin(y) * Math.cos(pi), t[1] + need * Math.sin(pi), t[2] + need * Math.cos(y) * Math.cos(pi)];
     gl.useProgram(P.p);
     gl.uniformMatrix4fv(P.u.vp, false, mul(persp(fov, asp, 10, 400), look(eye, t))); gl.uniformMatrix4fv(P.u.lp, false, lightVP);
@@ -253,7 +284,7 @@
 
   /* ---------- run only while visible and wanted ---------- */
   var playing = !reduce, slow = 0, count = 0, visible = false, raf = 0, last = 0;
-  function settle() { yaw += (tYaw - yaw) * .14; pitch += (tPitch - pitch) * .14; cx += (px - cx) * .06; cy += (py - cy) * .06; return Math.abs(tYaw - yaw) + Math.abs(tPitch - pitch) + Math.abs(px - cx) * .1 + Math.abs(py - cy) * .1 > .0008; }
+  function settle() { var k = intro ? .035 : .14; yaw += (tYaw - yaw) * k; if (Math.abs(tYaw - yaw) < .01) intro = false; pitch += (tPitch - pitch) * .14; cx += (px - cx) * .06; cy += (py - cy) * .06; return Math.abs(tYaw - yaw) + Math.abs(tPitch - pitch) + Math.abs(px - cx) * .1 + Math.abs(py - cy) * .1 > .0008; }
   function frame(now) {
     raf = 0;
     var ms = now - last || 16, dt = Math.min(.1, ms / 1000); last = now;
@@ -291,7 +322,7 @@
 
   /* drag to orbit; vertical swipes still scroll the page */
   var drag = null;
-  canvas.addEventListener('pointerdown', function (e) { drag = [e.clientX, e.clientY, tYaw, tPitch]; canvas.setPointerCapture(e.pointerId); stage.classList.add('drag'); });
+  canvas.addEventListener('pointerdown', function (e) { intro = false; tYaw = yaw; drag = [e.clientX, e.clientY, tYaw, tPitch]; canvas.setPointerCapture(e.pointerId); stage.classList.add('drag'); });
   canvas.addEventListener('pointermove', function (e) {
     if (drag) { tYaw = drag[2] - (e.clientX - drag[0]) * .008; tPitch = Math.max(.08, Math.min(1.25, drag[3] + (e.clientY - drag[1]) * .006)); wake(); }
   });
@@ -305,11 +336,15 @@
   function mark() { sw.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-pick') === want ? 'true' : 'false'); }); }
   sw.forEach(function (b) {
     b.addEventListener('click', function () {
-      want = b.getAttribute('data-pick'); since = 2; mark();
+      chosen = true; want = b.getAttribute('data-pick'); since = 2; mark();
       if (target && target.c !== want && !queue.length && !move) target = null;
-      if (!playing) toggle();
+      if (!playing) toggle(); else wake();
     });
   });
+  changed = function () {
+    mark();
+    var b = stage.querySelector('[data-pick="' + want + '"]'); b.classList.add('tap'); setTimeout(function () { b.classList.remove('tap'); }, 450);
+  };
   mark();
   var pb = stage.querySelector('[data-pause]');
   function sync() { pb.setAttribute('aria-label', playing ? 'Pause the robot' : 'Run the robot'); pb.classList.toggle('paused', !playing); }
