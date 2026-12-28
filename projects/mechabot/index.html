@@ -6,8 +6,8 @@
 <title>MechaBot, a self-docking AMR · Kumar Utkarsh</title>
 <meta name="description" content="A differential-drive ROS 2 robot that maps, localises, patrols and docks itself on real hardware. The reference robot of AMR Mastery.">
 <link rel="canonical" href="https://curious-utkarsh.github.io/projects/mechabot/">
-<meta name="theme-color" content="#f4f2ec" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0f1114" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#edeff1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0f14" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="article">
 <meta property="og:title" content="MechaBot, a self-docking AMR · Kumar Utkarsh">
 <meta property="og:description" content="A differential-drive ROS 2 robot that maps, localises, patrols and docks itself on real hardware. The reference robot of AMR Mastery.">
@@ -15,14 +15,17 @@
 <meta property="og:image" content="https://curious-utkarsh.github.io/assets/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
-<link rel="preload" href="../../assets/fonts/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/css/site.css">
-<script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
-<script src="../../assets/js/site.js" defer></script>
+<link rel="preload" href="../../assets/fonts/archivo-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/ibm-plex-sans-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css?v=6">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script src="../../assets/js/site.js?v=6" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav">
+  <div class="progress" aria-hidden="true"><i></i></div>
   <div class="wrap">
     <a class="brand" href="../../">Kumar Utkarsh<span>Robotics · ROS 2</span></a>
     <ul id="menu">
@@ -40,7 +43,7 @@
     </div>
   </div>
 </header>
-<main id="main">
+<main id="main" data-case="mechabot">
 <div class="wrap">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Home</a> / <a href="../../#work">Work</a> / MechaBot</nav>
   <header class="case-head">
@@ -50,6 +53,7 @@
   </header>
   <div class="case-grid">
     <article class="case">
+      <div class="case-top">
       <button class="facade v" type="button" data-facade="rBTisGu6iEY" aria-label="Play video: Meet MechaBot"><img src="../../assets/img/mechabot-sq-800.webp" width="800" height="800" alt="" loading="lazy" decoding="async"><span class="pb"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="cap">Meet MechaBot · on YouTube · Kumar Utkarsh</span></button>
       <h2>What it does</h2>
       <ul>
@@ -59,6 +63,7 @@
         <li>Finds the dock with a camera and a QR marker, and stops on LiDAR about 15 cm away.</li>
         <li>Docks and undocks on real hardware.</li>
       </ul>
+      </div>
       <h2>How it is built</h2>
       <dl class="stack">
         <dt>Hardware</dt><dd>Two-wheel differential drive, encoder DC gear motors, L298N driver, Raspberry Pi, ESP32, RPLiDAR, MPU6050 IMU, ultrasonic sensor, camera, 16×2 LCD, 3D-printed chassis designed in Fusion 360.</dd>

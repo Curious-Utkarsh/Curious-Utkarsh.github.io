@@ -14,7 +14,8 @@ projects/<slug>/index.html case studies: scara, mechabot, mobi, manipulation
 404.html                   not-found page
 assets/css/site.css        design tokens (light + dark), layout, components
 assets/js/site.js          theme toggle, nav, video dialog, YouTube click-to-play
-assets/fonts/              self-hosted Newsreader and IBM Plex (SIL Open Font License)
+assets/js/twin.js          the live SCARA cell in the hero (raw WebGL2, no library)
+assets/fonts/              self-hosted Archivo, Newsreader and IBM Plex (SIL Open Font License)
 assets/img/                photos and video stills (WebP), og.jpg for link previews
 ```
 

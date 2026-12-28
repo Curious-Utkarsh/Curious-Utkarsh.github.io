@@ -6,8 +6,8 @@
 <title>Kumar Utkarsh · Robotics engineer (ROS 2)</title>
 <meta name="description" content="Kumar Utkarsh builds robots with ROS 2, from firmware to autonomy, and teaches people to build them: a SCARA pick-and-place cell, the MechaBot self-docking AMR and more.">
 <link rel="canonical" href="https://curious-utkarsh.github.io/">
-<meta name="theme-color" content="#f4f2ec" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0f1114" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#edeff1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0f14" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Kumar Utkarsh · Robotics engineer (ROS 2)">
 <meta property="og:description" content="Robots built end to end with ROS 2, research at IIT Bombay, and the teaching work behind MechaMind Labs, with public evidence for each.">
@@ -17,15 +17,16 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preload" href="assets/fonts/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/newsreader-latin-wght-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/archivo-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=5">
-<script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="preload" href="assets/fonts/ibm-plex-sans-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css?v=6">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Kumar Utkarsh","url":"https://curious-utkarsh.github.io/","jobTitle":"Senior Robotics Engineer","worksFor":{"@type":"Organization","name":"NxtWave"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"K. J. Somaiya Institute of Technology"}],"address":{"@type":"PostalAddress","addressLocality":"Hyderabad","addressCountry":"IN"},"knowsAbout":["ROS 2","Robotics","Embedded systems","Autonomous mobile robots","Manipulation"],"sameAs":["https://github.com/Curious-Utkarsh","https://www.linkedin.com/in/kumar-utkarsh-124aab227/","https://www.youtube.com/@kumar_utkarsh","https://www.youtube.com/@MechaMindLabs","https://www.instagram.com/utkbuilds/"]}
 </script>
-<script src="assets/js/site.js?v=5" defer></script>
+<script src="assets/js/site.js?v=6" defer></script>
+<script src="assets/js/twin.js?v=6" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -54,7 +55,6 @@
 
 <!-- HERO -->
 <section class="hero">
-  <div class="hero-bg" aria-hidden="true"><i class="g1"></i><i class="g2"></i></div>
   <div class="wrap">
     <div>
       <div class="eyebrow"><span>Robotics engineer</span><span>Senior Robotics Engineer, NxtWave</span><span>Hyderabad</span></div>
@@ -67,6 +67,10 @@
       </div>
     </div>
     <div class="hero-media">
+      <div class="twin" data-twin>
+        <canvas role="img" aria-label="Live 3D model of the SCARA cell: the arm picks blocks of one colour from a moving conveyor and places them on a tray"></canvas>
+        <div class="twin-ui" role="group" aria-label="Colour the arm picks"><button type="button" data-pick="blue" style="--c:#1a75ed" aria-pressed="false" aria-label="Pick blue blocks"></button><button type="button" data-pick="red" style="--c:#db2b1f" aria-pressed="false" aria-label="Pick red blocks"></button><button type="button" data-pick="green" style="--c:#298c3d" aria-pressed="true" aria-label="Pick green blocks"></button><button type="button" data-pick="yellow" style="--c:#f5c41a" aria-pressed="false" aria-label="Pick yellow blocks"></button><button type="button" data-pause aria-label="Pause the robot"><svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg><svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button></div>
+      </div>
       <figure class="a">
         <div class="ph"><img src="assets/img/scara-hero-720.webp" srcset="assets/img/scara-hero-480.webp 480w, assets/img/scara-hero-720.webp 720w" sizes="(max-width:900px) 55vw, 300px" width="720" height="900" alt="The SCARA arm I built, picking a coloured block above the conveyor in its final autonomous demo" fetchpriority="high"></div>
         <figcaption><b>SCARA conveyor cell</b><br>hardware + digital twin · Aug 2026</figcaption>
@@ -75,8 +79,6 @@
         <div class="ph"><img src="assets/img/mechabot-sq-480.webp" srcset="assets/img/mechabot-sq-480.webp 480w, assets/img/mechabot-sq-800.webp 800w" sizes="(max-width:900px) 42vw, 240px" width="800" height="800" alt="MechaBot, a 3D-printed differential-drive robot, next to its dock"></div>
         <figcaption><b>MechaBot</b><br>self-docking AMR · Apr 2026</figcaption>
       </figure>
-      <div class="float f1" aria-hidden="true"><img src="assets/img/mobi-card-640.webp" width="640" height="480" alt="" loading="lazy" decoding="async"></div>
-      <div class="float f2" aria-hidden="true"><img src="assets/img/manip-card-640.webp" width="640" height="480" alt="" loading="lazy" decoding="async"></div>
     </div>
   </div>
 </section>
@@ -142,6 +144,7 @@
     </div>
     <div class="sec-body">
       <ol class="story">
+        <li class="track" aria-hidden="true"><i class="dock"></i><i class="bot"><svg viewBox="0 0 38 44"><rect x="0" y="11" width="7" height="16" rx="2.5" fill="#12151b"/><rect x="31" y="11" width="7" height="16" rx="2.5" fill="#12151b"/><rect x="4" y="1" width="30" height="42" rx="9" fill="#fff" stroke="#0d1117" stroke-opacity=".28"/><rect x="7.5" y="4.5" width="23" height="35" rx="6.5" fill="#d42f20"/><circle cx="19" cy="27" r="6" fill="#12151b"/><circle cx="19" cy="27" r="2.6" fill="#59616d"/></svg></i></li>
         <li class="chapter reveal">
           <div class="when">Class 7</div>
           <div>

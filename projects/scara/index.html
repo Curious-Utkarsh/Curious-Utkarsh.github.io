@@ -6,8 +6,8 @@
 <title>SCARA conveyor pick-and-place · Kumar Utkarsh</title>
 <meta name="description" content="A 4-DOF SCARA arm with a camera, a conveyor and a Gazebo digital twin, built on ROS 2 and documented in 25 public parts.">
 <link rel="canonical" href="https://curious-utkarsh.github.io/projects/scara/">
-<meta name="theme-color" content="#f4f2ec" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0f1114" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#edeff1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0f14" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="article">
 <meta property="og:title" content="SCARA conveyor pick-and-place · Kumar Utkarsh">
 <meta property="og:description" content="A 4-DOF SCARA arm with a camera, a conveyor and a Gazebo digital twin, built on ROS 2 and documented in 25 public parts.">
@@ -15,14 +15,17 @@
 <meta property="og:image" content="https://curious-utkarsh.github.io/assets/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
-<link rel="preload" href="../../assets/fonts/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/css/site.css">
-<script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
-<script src="../../assets/js/site.js" defer></script>
+<link rel="preload" href="../../assets/fonts/archivo-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/ibm-plex-sans-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css?v=6">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script src="../../assets/js/site.js?v=6" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav">
+  <div class="progress" aria-hidden="true"><i></i></div>
   <div class="wrap">
     <a class="brand" href="../../">Kumar Utkarsh<span>Robotics · ROS 2</span></a>
     <ul id="menu">
@@ -40,7 +43,7 @@
     </div>
   </div>
 </header>
-<main id="main">
+<main id="main" data-case="scara">
 <div class="wrap">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Home</a> / <a href="../../#work">Work</a> / SCARA</nav>
   <header class="case-head">
@@ -50,6 +53,7 @@
   </header>
   <div class="case-grid">
     <article class="case">
+      <div class="case-top">
       <button class="facade v" type="button" data-facade="4r_umrhB5zc" aria-label="Play video: SCARA final autonomous demo"><img src="../../assets/img/scara-twin-720.webp" width="720" height="900" alt="" loading="lazy" decoding="async"><span class="pb"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="cap">Part 25: final autonomous demo · on YouTube · MechaMind Labs</span></button>
       <h2>What it does</h2>
       <ul>
@@ -59,6 +63,7 @@
         <li>A Gazebo digital twin runs alongside the physical arm.</li>
         <li>A manual control GUI and conveyor control run through ROS 2.</li>
       </ul>
+      </div>
       <h2>How it is built</h2>
       <dl class="stack">
         <dt>Mechanical</dt><dd>An open SCARA design, adapted and 3D-printed; stepper motors and lead screws.</dd>
