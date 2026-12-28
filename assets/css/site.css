@@ -107,7 +107,7 @@ small,.small{font-size:.9rem}
   .nav-tools{margin-left:auto}
   .icon-btn{width:44px;height:44px}
 }
-@media (max-width:420px){.brand span{display:none}}
+@media (max-width:1060px){.brand span{display:none}}
 
 /* ---------- buttons, links, status ---------- */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 22px;border-radius:var(--r);font:500 1rem/1 var(--sans);text-decoration:none;border:1px solid var(--line-2);color:var(--ink);background:transparent;transition:background .2s,border-color .2s,color .2s}
@@ -229,6 +229,7 @@ span.chip::after{content:none}
 .sec-head .num{font:500 .98rem/1.4 var(--sans);color:var(--ink-2);padding-top:.3em;white-space:nowrap}
 .sec-head .num b{color:var(--muted);font-weight:400;margin-right:10px;font-variant-numeric:tabular-nums}
 .nb{white-space:nowrap}
+@media (max-width:1000px){.row h4 .nb{white-space:normal}}
 .sec-head .lead{font-size:1.18rem;line-height:1.55;color:var(--ink-2);max-width:42em;margin:20px 0 0}
 .sub{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:84px 0 26px}
 .sub h3{font-size:clamp(1.5rem,2.4vw,1.9rem);letter-spacing:-.022em}
