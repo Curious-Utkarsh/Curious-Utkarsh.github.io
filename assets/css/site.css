@@ -656,6 +656,45 @@ body:has(dialog[open]){overflow:hidden}
 @media (max-width:980px){.amr .modules{grid-template-columns:1fr 1fr}}
 @media (max-width:700px){.amr .prose{grid-template-columns:minmax(0,1fr)}.amr .prose>p:nth-child(2){grid-column:1}.amr .modules{grid-template-columns:1fr}.amr .modules li{flex-direction:row!important;gap:14px!important;padding:12px 0!important;align-items:baseline!important}.amr .modules a{padding:0}.floor{margin-inline:calc(var(--gutter)*-1);border-radius:0}}
 
+/* ---------- under the blue band: the classrooms overlap it ---------- */
+.principle{padding-bottom:calc(clamp(56px,8vw,112px) + clamp(60px,11vw,150px))}
+.photo-pair{position:relative;margin-top:calc(-64px - clamp(60px,11vw,150px))}
+.photo-pair .ph{box-shadow:var(--shadow)}
+
+/* ---------- live workshops: the list, and a working model of the session it is on ---------- */
+.wslab{display:none}
+.js:not(.no-gl) .labs .wslab{display:block;position:relative}
+.wslab canvas{display:block;width:100%;height:calc(100% - 52px);touch-action:pan-y;cursor:crosshair;border-radius:var(--r-lg);background:none}
+.wslab-rail{position:absolute;left:8px;right:72px;bottom:19px;height:2px;background:var(--line-2)}
+.wslab-rail i{position:absolute;top:-4px;width:10px;height:10px;margin-left:-5px;border-radius:3px;background:var(--bg);border:2px solid var(--line-2)}
+.wslab-rail b{position:absolute;left:var(--at,0);top:-8px;width:18px;height:18px;margin-left:-9px;border-radius:5px;background:#d42f20;border:3px solid #fff;box-shadow:0 0 0 1px var(--line-2);transition:left .7s var(--ease)}
+.wslab button{position:absolute;right:0;bottom:0;width:40px;height:40px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0}
+.wslab button svg{width:18px;height:18px}.wslab .i-play,.wslab .paused .i-pause{display:none}.wslab .paused .i-play{display:block}
+.js:not(.no-gl) .labs tbody td{transition:background .3s,color .3s}
+@media (min-width:1000px){
+  .js:not(.no-gl) .labs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}
+  .js:not(.no-gl) .labs .wslab{grid-area:1/2;height:min(620px,calc(100vh - var(--nav) - 60px));position:sticky;top:calc(var(--nav) + 28px)}
+  .js:not(.no-gl) .labs .table-wrap{grid-area:1/1;margin-left:-20px;overflow:visible}
+  .js:not(.no-gl) .labs .ws{border-collapse:separate;border-spacing:0}
+  .js:not(.no-gl) .labs .ws th:first-child,.js:not(.no-gl) .labs .ws td:first-child{padding-left:20px;width:9.6em;padding-right:14px}
+  .js:not(.no-gl) .labs .ws td{padding-top:17px;padding-bottom:17px;padding-right:20px;cursor:default}
+  .js:not(.no-gl) .labs .ws td:nth-child(2){font:600 1.14rem/1.32 var(--display);letter-spacing:-.014em}
+  .js:not(.no-gl) .labs .ws td:last-child{width:10.6em;padding-right:12px}
+  .js:not(.no-gl) .labs .ws td .chip{margin-right:14px}
+  .js:not(.no-gl) .labs .ws tr.on td{background:var(--surface);border-top-color:transparent}
+  .js:not(.no-gl) .labs .ws tr.on+tr td{border-top-color:transparent}
+  .js:not(.no-gl) .labs .ws tr.on td:first-child{border-radius:12px 0 0 12px;color:var(--ink)}
+  .js:not(.no-gl) .labs .ws tr.on td:last-child{border-radius:0 12px 12px 0}
+  .js:not(.no-gl) .labs .ws tr.on td:nth-child(2){color:var(--blue)}
+}
+@media (max-width:999px){
+  .js:not(.no-gl) .labs .wslab{height:clamp(230px,44vw,360px);z-index:5;background:var(--bg);margin:0 calc(var(--gutter)*-1) 14px;padding:0 var(--gutter)}
+  .wslab-rail{left:calc(var(--gutter) + 8px);right:calc(var(--gutter) + 60px);bottom:15px}.wslab button{right:var(--gutter);bottom:-4px}
+  .js:not(.no-gl) .labs .ws tr.on td:nth-child(2){color:var(--blue)}
+  @media (min-height:600px){.js:not(.no-gl) .labs .wslab{position:sticky;top:var(--nav)}}
+}
+@media (max-width:640px){@media (min-height:600px){.js:not(.no-gl) .labs .wslab{top:calc(var(--nav) + 40px)}}}
+
 /* ---------- learners, voices, values ---------- */
 /* phones keep their swipe rows and cards exactly as they are now */
 @media (min-width:641px){
@@ -780,13 +819,15 @@ dialog.player:has(.stage.dead){max-width:min(94vw,640px)}
   .js .plot{display:block;margin-top:34px;max-width:400px}
   .plot svg{display:block;width:100%;height:auto;max-height:calc(100vh - 440px);overflow:visible}
 }
-.plot path{fill:none;stroke:var(--ink);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
-.plot .sk path{transition:fill-opacity .45s}
-.plot .m{stroke:color-mix(in srgb,var(--muted) 70%,transparent)} .plot .b{stroke:var(--robot)} .plot .r{stroke:var(--red)} .plot .y{stroke:var(--yellow)}
-.plot .tape{stroke-width:9;stroke:var(--line-2)} .plot .wide{stroke-width:4;stroke:var(--robot)}
-.plot .dash{stroke-dasharray:5 6}
-.plot .fB{fill:var(--robot)} .plot .fR{fill:#d42f20} .plot .fY{fill:var(--yellow)} .plot .fG{fill:#2b8a3e}
-.plot .fS{fill:var(--surface)} .plot .fW{fill:#fff} .plot .fK{fill:#12151b} .plot .fU{fill:var(--blue-soft)}
+.plot-in{max-width:340px;margin:14px 0 0}.plot-in svg{display:block;width:100%;height:auto;overflow:visible}
+@media (min-width:1001px) and (min-height:700px){.plot-in{display:none}.js .chapter:nth-child(4){min-height:340px}}
+:is(.plot,.plot-in) path{fill:none;stroke:var(--ink);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+:is(.plot,.plot-in) .sk path{transition:fill-opacity .45s}
+:is(.plot,.plot-in) .m{stroke:color-mix(in srgb,var(--muted) 70%,transparent)} :is(.plot,.plot-in) .b{stroke:var(--robot)} :is(.plot,.plot-in) .r{stroke:var(--red)} :is(.plot,.plot-in) .y{stroke:var(--yellow)}
+:is(.plot,.plot-in) .tape{stroke-width:9;stroke:var(--line-2)} :is(.plot,.plot-in) .wide{stroke-width:4;stroke:var(--robot)}
+:is(.plot,.plot-in) .dash{stroke-dasharray:5 6}
+:is(.plot,.plot-in) .fB{fill:var(--robot)} :is(.plot,.plot-in) .fR{fill:#d42f20} :is(.plot,.plot-in) .fY{fill:var(--yellow)} :is(.plot,.plot-in) .fG{fill:#2b8a3e}
+:is(.plot,.plot-in) .fS{fill:var(--surface)} :is(.plot,.plot-in) .fW{fill:#fff} :is(.plot,.plot-in) .fK{fill:#12151b} :is(.plot,.plot-in) .fU{fill:var(--blue-soft)}
 .plot .sk.wet path{fill-opacity:0}
 .plot .sk{transition:opacity .22s} .plot .sk.off{opacity:0}
 .plot .bar{stroke:var(--line-2);stroke-width:2}
