@@ -148,6 +148,7 @@
     function closePlayer() { if (dlg && dlg.open) dlg.close(); }
     if (dlg) {
       dlg.addEventListener('close', function () {
+        if (dlg.open) return; /* already showing the next one */
         dlg.querySelector('.stage').innerHTML = ''; dlg.querySelector('.tx').innerHTML = ''; dlg.classList.remove('tall');
         onScreen.forEach(function (c) { setPlay(c, true); });
       });
