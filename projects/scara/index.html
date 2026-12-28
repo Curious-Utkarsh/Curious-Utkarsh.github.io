@@ -18,9 +18,10 @@
 <link rel="preload" href="../../assets/fonts/archivo-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/ibm-plex-sans-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/css/site.css?v=7">
+<link rel="stylesheet" href="../../assets/css/site.css?v=8">
 <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
-<script src="../../assets/js/site.js?v=7" defer></script>
+<script src="../../assets/js/site.js?v=8" defer></script>
+<script src="../../assets/js/twin.js?v=8" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -48,7 +49,7 @@
   <nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Home</a> / <a href="../../#work">Work</a> / SCARA</nav>
   <header class="case-head">
     <h1>SCARA conveyor pick-and-place</h1>
-    <div class="meta"><span class="status st-twin">Hardware + digital twin</span><span class="dates">Jun – Aug 2026</span><span class="dates">· Solo project</span></div>
+    <div class="meta"><span class="status st-twin">Hardware + digital twin</span><span class="dates nb"><span>Jun – Aug 2026</span><span>· Solo project</span></span></div>
     <p class="lede">I started from an open SCARA design and built everything else around it: the URDF from CAD, MoveIt 2 planning, a ros2_control hardware interface, a camera pipeline in OpenCV, a conveyor, and a digital twin that runs next to the real arm. The final demo picks only the colour you ask for.</p>
   </header>
   <div class="case-grid">
@@ -64,6 +65,12 @@
         <li>A manual control GUI and conveyor control run through ROS 2.</li>
       </ul>
       </div>
+      <div class="twin-slot">
+      <div class="twin" data-twin>
+        <canvas role="img" aria-label="Live 3D model of the SCARA cell: the arm picks blocks of one colour from a moving conveyor and places them on a tray"></canvas>
+        <div class="twin-ui" role="group" aria-label="Colour the arm picks"><button type="button" data-pick="blue" style="--c:#1a75ed" aria-pressed="false" aria-label="Pick blue blocks"></button><button type="button" data-pick="red" style="--c:#db2b1f" aria-pressed="false" aria-label="Pick red blocks"></button><button type="button" data-pick="green" style="--c:#298c3d" aria-pressed="true" aria-label="Pick green blocks"></button><button type="button" data-pick="yellow" style="--c:#f5c41a" aria-pressed="false" aria-label="Pick yellow blocks"></button><button type="button" data-pause aria-label="Pause the robot"><svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg><svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button></div>
+      </div>
+      </div>
       <h2>How it is built</h2>
       <dl class="stack">
         <dt>Mechanical</dt><dd>An open SCARA design, adapted and 3D-printed; stepper motors and lead screws.</dd>
@@ -75,10 +82,10 @@
       </dl>
       <h2>The hard part</h2>
       <p>Moving from hardcoded coordinates to picking from live camera data. I first tried a camera mounted on the robot, then chose a fixed camera as the simpler and more reliable design. On hardware, the work was syncing the twin with the physical arm and validating each subsystem on its own (control GUI, conveyor, camera detection, hardware interface) before the full run.</p>
-      <div class="media-row">
-        <figure><div class="ph"><img src="../../assets/img/scara-card-480.webp" width="480" height="360" loading="lazy" alt="Gripper above the conveyor"></div><figcaption>Gripper over the conveyor</figcaption></figure>
-        <figure><div class="ph"><img src="../../assets/img/scara-grip-480.webp" width="480" height="360" loading="lazy" alt="The SCARA gripper holding a green block above the conveyor"></div><figcaption>Block held in the gripper, Aug 2026</figcaption></figure>
-        <figure><div class="ph"><img src="../../assets/img/scara-twin-480.webp" width="480" height="600" loading="lazy" alt="SCARA arm with its digital twin shown in an inset"></div><figcaption>Arm and twin in sync</figcaption></figure>
+      <div class="media-row fit">
+        <figure style="--ar:1.333"><div class="ph"><img src="../../assets/img/scara-card-720.webp" width="720" height="540" loading="lazy" alt="Gripper above the conveyor"></div><figcaption>Gripper over the conveyor</figcaption></figure>
+        <figure style="--ar:1.333"><div class="ph"><img src="../../assets/img/scara-grip-480.webp" width="480" height="360" loading="lazy" alt="The SCARA gripper holding a green block above the conveyor"></div><figcaption>Block held in the gripper, Aug 2026</figcaption></figure>
+        <figure style="--ar:0.8"><div class="ph"><img src="../../assets/img/scara-twin-480.webp" width="480" height="600" loading="lazy" alt="SCARA arm with its digital twin shown in an inset"></div><figcaption>Arm and twin in sync</figcaption></figure>
       </div>
       <h2>Status and limits</h2>
       <div class="limits"><ul>

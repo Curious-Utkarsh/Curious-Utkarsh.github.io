@@ -18,9 +18,10 @@
 <link rel="preload" href="../../assets/fonts/archivo-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/ibm-plex-sans-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/css/site.css?v=7">
+<link rel="stylesheet" href="../../assets/css/site.css?v=8">
 <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
-<script src="../../assets/js/site.js?v=7" defer></script>
+<script src="../../assets/js/site.js?v=8" defer></script>
+<script src="../../assets/js/costmap.js?v=8" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -48,7 +49,7 @@
   <nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Home</a> / <a href="../../#work">Work</a> / Mobi</nav>
   <header class="case-head">
     <h1>Mobi, a home-service robot</h1>
-    <div class="meta"><span class="status st-hw">Hardware (base and torso)</span><span class="dates">Mar – Jul 2025</span><span class="dates">· Solo project</span></div>
+    <div class="meta"><span class="status st-hw">Hardware (base and torso)</span><span class="dates nb"><span>Mar – Jul 2025</span><span>· Solo project</span></span></div>
     <p class="lede">Mobi was meant to become a mobile manipulator for homes, hospitals and restaurants. The base and torso work on real hardware; the arms were never built. Most of what I know about encoders, odometry and costmaps on a real robot came from fixing it.</p>
   </header>
   <div class="case-grid">
@@ -71,15 +72,19 @@
         <dt>Navigation</dt><dd>SLAM Toolbox; Nav2 with Smac Hybrid-A* and Regulated Pure Pursuit.</dd>
         <dt>Tools</dt><dd>Robot Launcher, a PyQt5 and WebSockets app that starts the real robot or the simulation with one click.</dd>
       </dl>
-      <div class="media-row">
-        <figure><div class="ph"><img src="../../assets/img/mobi-card-640.webp" width="640" height="480" loading="lazy" alt="Mobi's aluminium-extrusion base"></div><figcaption>The base, Jun 2025</figcaption></figure>
-        <figure><div class="ph"><img src="../../assets/img/mobi-electronics-480.webp" width="480" height="360" loading="lazy" alt="Mobi's electronics deck with LiDAR, Raspberry Pi and ultrasonic sensor"></div><figcaption>Electronics deck</figcaption></figure>
-        <figure><div class="ph"><img src="../../assets/img/mobi-torso-480.webp" width="480" height="853" loading="lazy" alt="Mobi with its tall torso on linear rails"></div><figcaption>Torso on linear rails, Jul 2025</figcaption></figure>
+      <div class="media-row fit">
+        <figure style="--ar:1.333"><div class="ph"><img src="../../assets/img/mobi-card-1144.webp" width="1144" height="858" loading="lazy" alt="Mobi's aluminium-extrusion base"></div><figcaption>The base, Jun 2025</figcaption></figure>
+        <figure style="--ar:1.333"><div class="ph"><img src="../../assets/img/mobi-electronics-480.webp" width="480" height="360" loading="lazy" alt="Mobi's electronics deck with LiDAR, Raspberry Pi and ultrasonic sensor"></div><figcaption>Electronics deck</figcaption></figure>
+        <figure style="--ar:0.5627"><div class="ph"><img src="../../assets/img/mobi-torso-480.webp" width="480" height="853" loading="lazy" alt="Mobi with its tall torso on linear rails"></div><figcaption>Torso on linear rails, Jul 2025</figcaption></figure>
       </div>
       <h2>The hard part</h2>
       <p><strong>Encoders.</strong> Odometry was unreliable. I isolated the encoder layer from the rest of the stack and found the ESP32 (240 MHz) couldn't keep up with 33,200-count encoders, so I moved encoder reading to a Teensy 4.1 (600 MHz), which handled them cleanly.</p>
       <p><strong>A distorted SLAM map.</strong> I <a href="https://www.linkedin.com/feed/update/urn:li:activity:7313719472240869376/" target="_blank" rel="noopener">asked the community</a>, then fixed flipped encoder readings, halved the encoder count, corrected the LiDAR orientation in the URDF, and posted the fix.</p>
       <h2>Status and limits</h2>
+      <div class="lab mapfig" data-costmap>
+<canvas aria-label="Ray tracing range on a costmap around Mobi: cells left behind by an obstacle that has moved are cleared as the range grows" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></canvas>
+<button class="again" type="button" aria-label="Run it again"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 3v5h-5"/></svg></button>
+</div>
       <div class="limits"><ul>
         <li>On the real robot, costmaps didn't clear after obstacles moved. I fixed it by enabling ray tracing and increasing the ray tracing range, which helped the costmap clear.</li>
         <li>The arms were planned, not built. I didn't get all the way to the service robot I set out to make.</li>

@@ -18,9 +18,10 @@
 <link rel="preload" href="../../assets/fonts/archivo-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/ibm-plex-sans-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/css/site.css?v=7">
+<link rel="stylesheet" href="../../assets/css/site.css?v=8">
 <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
-<script src="../../assets/js/site.js?v=7" defer></script>
+<script src="../../assets/js/site.js?v=8" defer></script>
+<script src="../../assets/js/docking.js?v=8" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -47,8 +48,8 @@
 <div class="wrap">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Home</a> / <a href="../../#work">Work</a> / MechaBot</nav>
   <header class="case-head">
-    <h1>MechaBot, a self-docking AMR</h1>
-    <div class="meta"><span class="status st-hw">Hardware</span><span class="dates">Nov 2025 – Apr 2026</span><span class="dates">· Solo project</span></div>
+    <h1>MechaBot, a <span class="nb">self-docking</span> AMR</h1>
+    <div class="meta"><span class="status st-hw">Hardware</span><span class="dates nb"><span>Nov 2025 – Apr 2026</span><span>· Solo project</span></span></div>
     <p class="lede">I designed MechaBot as the robot learners build in AMR Mastery, so every part of it had to be explainable. It maps, localises, patrols and docks itself on real hardware: Nav2 gets it close, a QR marker aligns it, and LiDAR tells it when to stop.</p>
   </header>
   <div class="case-grid">
@@ -78,7 +79,26 @@
         <figure><div class="ph"><img src="../../assets/img/mechabot-build3-698.webp" width="698" height="380" loading="lazy" alt="Inside MechaBot: Raspberry Pi, LiDAR and wiring"></div><figcaption>Inside the robot</figcaption></figure>
       </div>
       <h2>The hard part</h2>
-      <p>Docking. Nav2 alone gets the robot near the dock but not reliably onto it, so docking runs in stages: Nav2 drives to a pre-dock pose, a proportional controller aligns on the QR marker from the camera, and the LiDAR decides when to stop.</p>
+      <p>Docking. Nav2 alone gets the robot near the dock but not reliably onto it, so docking runs in stages: <span class="stage-tx" data-s="1">Nav2 drives to a pre-dock pose</span>, <span class="stage-tx" data-s="2">a proportional controller aligns on the QR marker from the camera</span>, and <span class="stage-tx" data-s="3">the LiDAR decides when to stop</span>.</p>
+      <div class="lab dockfig" data-docking>
+<svg class="field" viewBox="0 0 900 340" role="img" aria-label="Top view of MechaBot docking in three stages: it drives a planned path to a pre-dock pose, turns to centre the QR marker in its camera, then stops on LiDAR range">
+<g class="world">
+<path class="dockfloor" d="M752 102h86v136h-86z"/>
+<path class="dockwall" d="M752 102h70a16 16 0 0 1 16 16v104a16 16 0 0 1-16 16h-70"/>
+<g transform="translate(823 150)"><rect width="9" height="40" rx="1.5" fill="#fff" stroke="#0d1117" stroke-width="1.5"/><path d="M2 3h5v8H2zM2 15h5v4H2zM2 22h5v3H2zM2 29h5v8H2z" fill="#0d1117"/></g>
+<rect class="pre" x="577" y="146" width="66" height="48" rx="13"/>
+<polyline class="plan" points="96,262 180,218 260,170 380,170 610,170"/>
+<polyline class="trail" points=""/>
+<polygon class="cone off" points=""/><line class="sight off"/>
+<g class="rays off"></g>
+<g class="bot" transform="translate(96 262) rotate(-28)">
+<circle class="halo" r="46"/>
+<g transform="rotate(-90) scale(1.5) translate(-19 -22)"><rect x="0" y="11" width="7" height="16" rx="2.5" class="tyre"/><rect x="31" y="11" width="7" height="16" rx="2.5" class="tyre"/><rect x="4" y="1" width="30" height="42" rx="9" fill="#fff" stroke="#0d1117" stroke-opacity=".28"/><rect x="7.5" y="4.5" width="23" height="35" rx="6.5" fill="#d42f20"/><circle cx="19" cy="27" r="6" fill="#12151b"/><circle cx="19" cy="27" r="2.6" fill="#59616d"/></g>
+<circle class="grab" r="44"/>
+</g>
+</g></svg>
+<button class="again" type="button" aria-label="Dock again from another position"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 3v5h-5"/></svg></button>
+</div>
       <blockquote class="pull" style="margin-left:0">I didn't sit down and "learn SLAM" as a subject one weekend. I learned exactly the SLAM I needed the day my robot couldn't reliably find its way back to its charging dock.<cite>From my post on the MechaMind Labs blog</cite></blockquote>
       <h2>Status and limits</h2>
       <div class="limits"><ul>

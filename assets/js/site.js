@@ -148,7 +148,7 @@
     function closePlayer() { if (dlg && dlg.open) dlg.close(); }
     if (dlg) {
       dlg.addEventListener('close', function () {
-        dlg.querySelector('.stage').innerHTML = ''; dlg.querySelector('.tx').innerHTML = '';
+        dlg.querySelector('.stage').innerHTML = ''; dlg.querySelector('.tx').innerHTML = ''; dlg.classList.remove('tall');
         onScreen.forEach(function (c) { setPlay(c, true); });
       });
       dlg.addEventListener('click', function (e) { if (e.target === dlg) closePlayer(); });
@@ -173,11 +173,16 @@
         var st = dlg.querySelector('.stage');
         st.className = 'stage';
         st.innerHTML = '';
+        /* portrait clips get a narrow frame with the transcript beside it; the poster tells us before play */
+        var ps = b.querySelector('.sc-poster');
+        dlg.classList.toggle('tall', b.hasAttribute('data-tall') || !!(ps && ps.naturalHeight > ps.naturalWidth));
         if (b.hasAttribute('data-video')) {
           var v = document.createElement('video');
           v.src = b.getAttribute('data-video'); v.controls = true; v.autoplay = true; v.playsInline = true; v.preload = 'auto';
           var poster = b.querySelector('.sc-poster'); if (poster) v.poster = poster.getAttribute('src');
           v.setAttribute('aria-label', b.getAttribute('data-title') || 'Video');
+          /* a file that cannot load leaves the transcript, not an empty black player */
+          v.addEventListener('error', function () { if (dlg.querySelector('.tx').textContent) st.classList.add('dead'); });
           st.appendChild(v);
         } else {
           if (b.hasAttribute('data-vertical')) st.classList.add('vertical');
@@ -203,7 +208,7 @@
     all('[data-facade]').forEach(function (b) {
       b.addEventListener('click', function () {
         /* a player inside a button cannot be used by keyboard, so the button is replaced by a plain box */
-        var box = document.createElement('div'); box.className = b.className;
+        var box = document.createElement('div'); box.className = b.className + ' playing';
         var f = ytFrame(b.getAttribute('data-facade'), b.getAttribute('aria-label'));
         box.appendChild(f); b.replaceWith(box); f.focus();
       }, { once: true });
